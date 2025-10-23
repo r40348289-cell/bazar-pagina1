@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar Reconecta Chido y con Amor</title>
+
+    <style>
+        /* 1. Fondo Morado y Azul */
+        body {
+            background: linear-gradient(135deg, #6A0DAD, #4169E1); 
+            font-family: 'Arial', sans-serif; 
+            color: white; 
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* 2. Título Principal */
+        .titulo-bazar {
+            padding: 40px 20px 20px;
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3. Contenedor de Slots (Cuadrícula) */
+        .contenedor-productos {
+            display: grid;
+            /* Hacemos los slots más anchos y grandes */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 40px; 
+            padding: 40px;
+            max-width: 1300px; 
+            margin: 0 auto; 
+        }
+
+        /* 4. Estilo de Cada Slot */
+        .slot-producto {
+            background-color: rgba(255, 255, 255, 0.15); 
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            position: relative; 
+            min-height: 450px; /* Hacemos el slot más alto */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+        }
+
+        /* 5. Animación de Resalte */
+        .slot-producto:hover {
+            transform: translateY(-10px) scale(1.03); 
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.4); 
+            cursor: pointer; 
+        }
+
+        /* 6. Estilo de Imágenes */
+        .img-producto {
+            width: 100%;
+            height: 250px; /* Altura de la imagen aumentada */
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* 7. Botón de Detalle */
+        .boton-detalle {
+            background-color: #ffcc00; 
+            color: #6A0DAD; 
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+            text-decoration: none; 
+            display: inline-block;
+        }
+
+        .boton-detalle:hover {
+            background-color: #ffdd44;
+        }
+
+        /* 8. Etiqueta de Precio */
+        .etiqueta-precio {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #ff5722; 
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+            z-index: 10;
+        }
+
+        /* 9. Estilos para el Modal (Ventana Emergente) */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8); 
+            padding-top: 60px;
+        }
+
+        .modal-contenido {
+            background-color: #7B1FA2; 
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #ffcc00;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .cerrar {
+            color: #ffcc00;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover,
+        .cerrar:focus {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        /* Estilos específicos para el mensaje de código PRO */
+        .codigo-box {
+            background-color: #ffcc00; 
+            color: #6A0DAD; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-size: 1.5em; 
+            font-weight: bold;
+            margin: 15px 0;
+            user-select: all; /* Permite seleccionar y copiar fácilmente */
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="titulo-bazar">BAZAR RECONECTA CHIDO Y CON AMOR</h1>
+    </header>
+
+    <main class="contenedor-productos">
+        
+        <div class="slot-producto" data-id="1" onclick="abrirSlot(1)">
+            <div>
+                <span class="etiqueta-precio precio-1">Reserva $300</span>
+                <h2 class="titulo-slot">Joyería Artesanal</h2>
+                <img src="URL_DE_TU_IMAGEN_DE_JOYERIA" alt="Joyería Artesanal" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Collares y pulseras hechos a mano... (Ver detalle)</p>
+        </div>
+
+        <div class="slot-producto" data-id="2" onclick="abrirSlot(2)">
+            <div>
+                <span class="etiqueta-precio precio-2" style="display:none;"></span>
+                <h2 class="titulo-slot">Libros Vintage</h2>
+                <img src="URL_DE_TU_IMAGEN_DE_LIBROS" alt="Libros Vintage" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Historias con alma... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="3" onclick="abrirSlot(3)">
+            <div>
+                <span class="etiqueta-precio precio-3">Reserva $300</span>
+                <h2 class="titulo-slot">Decoración Boho</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_DECORACION" alt="Decoración Boho" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Toque mágico a tu espacio... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="4" onclick="abrirSlot(4)">
+            <div>
+                <span class="etiqueta-precio precio-4">Reserva $300</span>
+                <h2 class="titulo-slot">Ropa Única</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_ROPA" alt="Ropa Única" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Moda circular y consciente... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="5" onclick="abrirSlot(5)">
+            <div>
+                <span class="etiqueta-precio precio-5" style="display:none;"></span>
+                <h2 class="titulo-slot">Cerámica de Autor</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_CERAMICA" alt="Cerámica de Autor" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Tazas y platos hechos a mano... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="6" onclick="abrirSlot(6)">
+            <div>
+                <span class="etiqueta-precio precio-6">Reserva $300</span>
+                <h2 class="titulo-slot">Cámaras Antiguas</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_CAMARAS" alt="Cámaras Antiguas" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Cámaras con encanto vintage... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="7" onclick="abrirSlot(7)">
+            <div>
+                <span class="etiqueta-precio precio-7">Reserva $300</span>
+                <h2 class="titulo-slot">Música en Vinilo</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_VINILOS" alt="Música en Vinilo" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Discos de vinilo de todos los géneros... (Ver detalle)</p>
+        </div>
+        
+        <div class="slot-producto" data-id="8" onclick="abrirSlot(8)">
+            <div>
+                <span class="etiqueta-precio precio-8">Reserva $300</span>
+                <h2 class="titulo-slot">Plantas Mágicas</h2>
+                 <img src="URL_DE_TU_IMAGEN_DE_PLANTAS" alt="Plantas Mágicas" class="img-producto">
+            </div>
+            <p class="descripcion-corta">Plantas con buena energía... (Ver detalle)</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p style="padding: 20px;">© 2025 Bazar Reconecta. Hecho con Amor y buena vibra.</p>
+    </footer>
+
+    <div id="miModal" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <div id="modal-cuerpo">
+                </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- 1. CONFIGURACIÓN DEL INVENTARIO Y ENLACES ---
+        const INVENTARIO = [
+            { id: 1, titulo: "Joyería Artesanal", comprado: false, precio: 300, info: "Collares y pulseras hechos a mano con materiales reciclados. ¡Pura vibra chida!" },
+            { id: 2, titulo: "Libros Vintage", comprado: true, precio: 0, info: "¡RESERVADO! Encuentra historias con alma. Este artículo ya está apartado." },
+            { id: 3, titulo: "Decoración Boho", comprado: false, precio: 300, info: "Macetas y atrapasueños para darle ese toque mágico a tu espacio. Con amor." },
+            { id: 4, titulo: "Ropa Única", comprado: false, precio: 300, info: "Piezas de ropa seleccionadas, como nuevas. Moda circular y consciente." },
+            { id: 5, titulo: "Cerámica de Autor", comprado: true, precio: 0, info: "¡RESERVADO! Tazas y platos hechos a mano. Piezas que cuentan una historia." },
+            { id: 6, titulo: "Cámaras Antiguas", comprado: false, precio: 300, info: "Cámaras fotográficas con encanto vintage, listas para usarse." },
+            { id: 7, titulo: "Música en Vinilo", comprado: false, precio: 300, info: "Discos de vinilo de todos los géneros. ¡El mejor sonido chido!" },
+            { id: 8, titulo: "Plantas Mágicas", comprado: false, precio: 300, info: "Plantas de interior que llenan tu casa de buena energía y amor." }
+        ];
+
+        // URL FINAL DEL GOOGLE FORM (Acortada y funcional)
+        const GOOGLE_FORM_URL = "https://forms.gle/D5ph8YsqCKK1iK3F6"; 
+        
+        const NUMERO_DE_CONTACTO = "+52 55 1234 5678"; 
+
+        const modal = document.getElementById("miModal");
+        const modalCuerpo = document.getElementById("modal-cuerpo");
+
+        // --- 2. FUNCIONES DE MODAL Y GENERACIÓN DE CÓDIGO ---
+
+        function cerrarModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+
+        // FUNCIÓN DE GENERACIÓN DE CÓDIGO DE 5 DÍGITOS NUMÉRICOS
+        function generarCodigoUnico(id) {
+            // Genera un número aleatorio entre 10000 y 99999 (5 dígitos)
+            const codigoNumerico = Math.floor(10000 + Math.random() * 90000);
+            return String(codigoNumerico); // Lo devuelve como texto
+        }
+        
+        // --- 3. FUNCIÓN PRINCIPAL AL ABRIR UN SLOT ---
+        function abrirSlot(idProducto) {
+            const producto = INVENTARIO.find(p => p.id === idProducto);
+            if (!producto) return;
+
+            // Siempre abre el modal para mostrar la info completa (incluidos reservados)
+            let contenidoHTML = `<h2>${producto.titulo}</h2><p style="font-size: 1.1em;">${producto.info}</p><hr>`;
+
+            if (producto.comprado) {
+                // Caso 1: Slot COMPRADO/RESERVADO 
+                contenidoHTML += '<h3 style="color: #ffcc00;">¡Este artículo está reservado!</h3>';
+                contenidoHTML += '<p>Gracias por tu interés. Este producto ya tiene dueño. Explora otros tesoros chidos de nuestro bazar.</p>';
+                
+            } else {
+                // Caso 2: Slot DISPONIBLE (Llama a la función de reserva con el mensaje PRO)
+                contenidoHTML += `<h3 style="color: #ffcc00;">¿Quieres este lugar chido?</h3>`;
+                contenidoHTML += `<p>Reserva con <strong>$${producto.precio} pesos</strong>. Presiona el botón para generar tu código y continuar.</p>`;
+                
+                // Botón que llama a la función de reserva
+                contenidoHTML += `<button class="boton-detalle" onclick="redirigirAFormulario('${producto.titulo}', ${producto.id})">Rellenar Formulario de Reserva</button>`;
+            }
+
+            modalCuerpo.innerHTML = contenidoHTML;
+            modal.style.display = "block";
+        }
+
+        // --- 4. FUNCIÓN DE RESERVA (GENERACIÓN DE CÓDIGO Y MENSAJE PRO EN MODAL) ---
+        function redirigirAFormulario(titulo, id) {
+            // 1. Generar el código de 5 dígitos
+            const codigoUnico = generarCodigoUnico(id);
+            const precio = INVENTARIO.find(p => p.id === id).precio;
+
+            // 2. ABRIR EL FORMULARIO EN UNA NUEVA PESTAÑA 
+            window.open(GOOGLE_FORM_URL, '_blank');
+            
+            // 3. MOSTRAR EL MENSAJE PRO EN LA PANTALLA (reemplazando el contenido del modal)
+            const mensajeFinalHTML = `
+                <h2 style="color: #ffcc00;">¡Último Paso para ${titulo}! 🎉</h2>
+                <p><strong>Hemos abierto el formulario en una nueva pestaña.</strong> Por favor, rellénalo y envíalo.</p>
+                
+                <h3>¡Tu Código Único es INDISPENSABLE!</h3>
+                <div class="codigo-box">
+                    ${codigoUnico}
+                </div>
+
+                <p style="font-size: 1.1em;">
+                <strong>Una vez enviado el formulario:</strong> Envía este código al número <strong>${NUMERO_DE_CONTACTO}</strong> para confirmar tu pago de reserva de **$${precio} pesos**.
+                </p>
+                
+                <button class="boton-detalle" onclick="cerrarModal()">Entendido, cerrar</button>
+            `;
+
+            modalCuerpo.innerHTML = mensajeFinalHTML;
+        }
+
+        // --- 5. INICIALIZACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            INVENTARIO.forEach(producto => {
+                if (producto.comprado) {
+                    const etiqueta = document.querySelector(`.precio-${producto.id}`);
+                    if (etiqueta) {
+                        etiqueta.style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
